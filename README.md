@@ -6,6 +6,17 @@ Mathing is a private, reading-first mathematics study desk for people with limit
 
 The application is independent of any AI product. It does not require a language model or model API.
 
+## Project status
+
+Pre-beta foundation (`v0.2.0`). See [`STATUS.md`](./STATUS.md) for the full breakdown.
+
+- **Checks:** `typecheck`, `test` (2 files, 8 tests), `content:validate`, and `build` all pass.
+- **Platform:** Next.js App Router, TypeScript, KaTeX MDX, Supabase Google Auth + RLS schema, and deterministic learning/grading logic are built.
+- **Curriculum:** `110` micro-lessons mapped across 4 tracks (`20` Foundations, `40` Probability & statistics, `30` Linear algebra, `20` Calculus & optimisation).
+- **Content progress:** `1/110` lessons published (`conditional-probability`) and `4/900` reviewed questions authored; beta invites remain locked until `110/110` lessons and `900+` questions pass validation.
+- **Engine gaps:** `getTodayPlan` still falls back to hardcoded starter items, diagnostic answers are client-only, and review-interval advancement / automatic retention updates are not wired yet.
+- **Deployment:** Live Supabase, Google OAuth, and Vercel cutover are pending; legacy prototype files (`dist/`, `.openai/hosting.json`) stay until cutover passes.
+
 ## What is implemented
 
 - Next.js App Router and TypeScript
