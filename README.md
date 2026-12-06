@@ -10,7 +10,7 @@ The application is independent of any AI product. It does not require a language
 
 Pre-beta foundation (`v0.2.0`). See [`STATUS.md`](./STATUS.md) for the full breakdown.
 
-- **Checks:** `typecheck`, `test` (2 files, 8 tests), `content:validate`, and `build` all pass.
+- **Checks:** `typecheck`, `test` (3 files, 11 tests), `content:validate`, and `build` all pass.
 - **Platform:** Next.js App Router, TypeScript, KaTeX MDX, Supabase Google Auth + RLS schema, and deterministic learning/grading logic are built.
 - **Curriculum:** `110` micro-lessons mapped across 4 tracks (`20` Foundations, `40` Probability & statistics, `30` Linear algebra, `20` Calculus & optimisation).
 - **Content progress:** `1/110` lessons published (`conditional-probability`) and `4/900` reviewed questions authored; beta invites remain locked until `110/110` lessons and `900+` questions pass validation.
@@ -29,7 +29,7 @@ Pre-beta foundation (`v0.2.0`). See [`STATUS.md`](./STATUS.md) for the full brea
 - Git-versioned MDX lessons with source and licence metadata
 - KaTeX mathematics rendering
 - Starting-level onboarding and a skippable diagnostic
-- Topic map, guided practice desk, review queue, mistakes, and doubts
+- Topic map, 10-week Feb 2027 study plan (`/plan`), guided practice desk, review queue, mistakes, and doubts
 - An enforced beta quality threshold
 
 The curriculum map contains 110 micro-lessons. One complete lesson and four reviewed questions are currently published. Beta invitations remain locked until every mapped lesson and at least 900 reviewed questions pass validation.

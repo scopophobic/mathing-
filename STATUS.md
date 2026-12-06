@@ -1,6 +1,6 @@
 # Project status — Mathing
 
-Last verified: 2026-12-05 (on `main` at commit `d7dd9ed`)
+Last verified: 2026-12-06 (on `main` at commit `cf8e9b0`)
 
 ## Snapshot
 
@@ -10,9 +10,9 @@ Last verified: 2026-12-05 (on `main` at commit `d7dd9ed`)
 ## Build and checks
 
 - `npm run typecheck` — passing (`tsc --noEmit`)
-- `npm test` — passing (2 test files, 8 tests in `lib/learning/engine.test.ts` and `lib/learning/answers.test.ts`)
+- `npm test` — passing (3 test files, 11 tests in `lib/learning/engine.test.ts`, `lib/learning/answers.test.ts`, and `lib/content/study-plan.test.ts`)
 - `npm run content:validate` — passing (`110 mapped lessons, 1 published lessons, 4 reviewed questions`)
-- `npm run build` — passing (`next build`, 14 routes)
+- `npm run build` — passing (`next build`, 15 routes)
 
 ## Implemented
 
@@ -20,8 +20,8 @@ Last verified: 2026-12-05 (on `main` at commit `d7dd9ed`)
 - **Database and RLS:** Initial PostgreSQL migration (`supabase/migrations/202611150001_initial.sql`) with 10 tables and row-level security policies.
 - **Curriculum map:** 110 micro-lessons mapped in `lib/content/curriculum.ts` across 4 tracks: Foundations (20), Probability & statistics (40), Linear algebra (30), Calculus & optimisation (20).
 - **Learning engine and grading:** 15/30/45/60-minute session allocations, review interval schedule (`1, 3, 7, 14, 30, 60` days), retention rule (`isRetained`), and server-only grading for `numeric`, `choice`, `multi_select`, `ordering`, `expression` (`@cortex-js/compute-engine`), and `reflection`.
-- **Study routes:** `/today`, `/topics`, `/lesson/[id]` (KaTeX + MDX), `/memory`, `/onboarding`, `/diagnostic`, `/login`, `/access-pending`, and `/admin/invites`.
-- **Scope and planning docs:** Product, system, content, roadmap, release checklist, and mathematics scope research documented under `docs/`.
+- **Study routes:** `/today`, `/plan` (10-week Feb 2027 exam roadmap), `/topics`, `/lesson/[id]` (KaTeX + MDX), `/memory`, `/onboarding`, `/diagnostic`, `/login`, `/access-pending`, and `/admin/invites`.
+- **Scope and planning docs:** Product, system, content, roadmap, Feb 2027 exam study plan (`docs/FEB_2027_STUDY_PLAN.md`), release checklist, and mathematics scope research documented under `docs/`.
 
 ## Partial or pending
 
