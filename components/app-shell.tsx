@@ -3,7 +3,11 @@ import type { ReactNode } from "react";
 import type { AwaitedLearner } from "@/components/types";
 
 const navigation = [
-  ["/today", "Today", "⌂"], ["/topics", "Topic paths", "⌘"], ["/diagnostic", "Diagnostic", "◫"], ["/memory", "Memory", "↺"],
+  ["/today", "Today", "⌂"],
+  ["/plan", "Study plan", "◷"],
+  ["/topics", "Topic paths", "⌘"],
+  ["/diagnostic", "Diagnostic", "◫"],
+  ["/memory", "Memory", "↺"],
 ] as const;
 
 export function AppShell({ learner, children }: { learner: AwaitedLearner; children: ReactNode }) {
