@@ -1,0 +1,57 @@
+---
+id: eigenvectors-and-eigenvalues
+title: Eigenvectors and eigenvalues
+summary: Find directions a transformation preserves and the scale applied to them.
+path: linear-algebra
+order: 25
+prerequisites:
+  - quadratic-forms
+estimatedMinutes: 12
+outcomes:
+  - Solve det(A - λI) = 0 to find eigenvalues and find Null(A - λI) for eigenvectors.
+  - Verify eigenpairs using trace(A) = Σλᵢ and det(A) = Πλᵢ.
+  - Connect zero eigenvalues to singularity and real eigenvalues to symmetric matrices.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.06 Linear Algebra, Eigenvalues and Eigenvectors
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - accepts-zero-vector-as-eigenvector
+  - stops-after-finding-eigenvalues
+published: true
+---
+
+# Directions that stay on their own line
+
+Most vectors get rotated off their line when multiplied by a square matrix $A$. Special **non-zero** vectors $v \ne 0$ only get stretched or flipped:
+
+$$Av = \lambda v \quad \Longleftrightarrow \quad (A - \lambda I)v = 0.$$
+
+## Mental model
+
+For $(A - \lambda I)v = 0$ to have a **non-zero** vector $v$, the matrix $A - \lambda I$ must be singular, meaning $\det(A - \lambda I) = 0$. Once you find $\lambda$, plug it back into $(A - \lambda I)v = 0$ to find the eigenspace. Always sanity-check with two invariants:
+
+$$\operatorname{tr}(A) = \sum_{i=1}^n \lambda_i, \qquad \det(A) = \prod_{i=1}^n \lambda_i.$$
+
+## Worked example 1: Computing eigenpairs for a 2×2 matrix
+
+Let $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$.
+
+Characteristic equation: $(4-\lambda)(3-\lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2) = 0$.
+
+Check invariants: $\lambda_1 + \lambda_2 = 5 + 2 = 7 = \operatorname{tr}(A)$, and $\lambda_1\lambda_2 = 10 = 12 - 2 = \det(A)$.
+
+For $\lambda = 5$: $(A - 5I) = \begin{bmatrix}-1 & 1\\2 & -2\end{bmatrix}$, giving eigenvector $v_1 = \begin{bmatrix}1\\1\end{bmatrix}$. Check: $A\begin{bmatrix}1\\1\end{bmatrix} = \begin{bmatrix}5\\5\end{bmatrix} = 5\begin{bmatrix}1\\1\end{bmatrix}$.
+
+## Worked example 2: Powers and inverse via eigenvalues
+
+If $Av = \lambda v$, then $A^k v = \lambda^k v$, and if $A$ is invertible ($\lambda \ne 0$), $A^{-1}v = \lambda^{-1}v$.
+
+## A faded example
+
+For $B = \begin{bmatrix}3 & 0\\4 & 1\end{bmatrix}$ (lower triangular), the eigenvalues sit right on the main diagonal: $\lambda_1 = 3$ and $\lambda_2 = \_\_$. Since neither is $0$, $\det(B) = \_\_ \ne 0$.
+
+## Explain it back
+
+Why is the zero vector $v = 0$ excluded from being an eigenvector even though $A\cdot 0 = \lambda \cdot 0$ holds for every $\lambda$?

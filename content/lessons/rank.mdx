@@ -1,0 +1,55 @@
+---
+id: rank
+title: Rank
+summary: Connect pivots, dimensions, constraints, and information.
+path: linear-algebra
+order: 19
+prerequisites:
+  - column-space-and-null-space
+estimatedMinutes: 10
+outcomes:
+  - Determine rank by counting pivots after row reduction.
+  - Equate row rank, column rank, and dimension of the column space.
+  - "Apply rank inequalities: rank(AB) <= min(rank(A), rank(B))."
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.06 Linear Algebra, The Four Fundamental Subspaces
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - confuses-rank-with-matrix-size
+  - reads-rank-from-original-nonzeros
+published: true
+---
+
+# How many truly independent directions?
+
+The **rank** $r$ of an $m \times n$ matrix $A$ is the number of **pivots** after row reduction. It equals both the number of linearly independent rows and the number of linearly independent columns:
+
+$$r = \dim(\text{Row}(A)) = \dim(\text{Col}(A)) \le \min(m, n).$$
+
+## Mental model
+
+Rank measures **non-redundant information**. A $100 \times 3$ matrix can have rank at most $3$, because three columns can span at most a $3$-dimensional space.
+
+## Worked example 1: Rank of an outer product
+
+Let $u = \begin{bmatrix}1\\2\\3\end{bmatrix}$ and $v = \begin{bmatrix}2\\-1\\4\end{bmatrix}$, and form $A = u v^T = \begin{bmatrix}2 & -1 & 4\\4 & -2 & 8\\6 & -3 & 12\end{bmatrix}$.
+
+Every row is a multiple of $[2\;\; -1\;\; 4]$ and every column is a multiple of $u$. Since $u \ne 0$ and $v \ne 0$, $\operatorname{rank}(u v^T) = 1$.
+
+## Worked example 2: Rank-1 / product bound
+
+Because $AB$ maps vectors first through $B$ and then through $A$, the output dimension cannot grow wider than either step:
+
+$$\operatorname{rank}(AB) \le \min(\operatorname{rank}(A), \operatorname{rank}(B)).$$
+
+## A faded example
+
+Row-reduce $A = \begin{bmatrix}1 & 2 & 1\\2 & 4 & 2\\0 & 1 & 1\end{bmatrix}$.
+
+Subtracting $2R_1$ from $R_2$ gives $[0\;\; 0\;\; 0]$ in row 2, while row 3 has a pivot in column $2$. Total pivots: $\_\_$, so $\operatorname{rank}(A) = \_\_$.
+
+## Explain it back
+
+Why can an $n \times n$ matrix have $\det(A) = 0$ if and only if $\operatorname{rank}(A) < n$?

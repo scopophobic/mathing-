@@ -1,0 +1,63 @@
+---
+id: inequalities
+title: Inequalities
+summary: Solve and represent inequalities, including the effect of multiplying by negative values.
+path: foundations
+order: 6
+prerequisites:
+  - linear-equations
+estimatedMinutes: 9
+outcomes:
+  - Reverse inequality direction when multiplying or dividing by a negative number.
+  - Represent solution sets as intervals and boundary checks.
+  - Spot invalid steps when multiplying by expressions whose sign is unknown.
+contentVersion: 1
+sources:
+  - title: OpenStax College Algebra, Linear Inequalities
+    url: https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities
+    licence: CC BY 4.0
+misconceptionTags:
+  - forgets-sign-flip-on-negative
+  - multiplies-by-unknown-sign
+published: true
+---
+
+# Order reverses across zero
+
+An inequality records **which side sits farther right on the number line**. Most algebra rules preserve order, except reflecting across zero by multiplying or dividing by a negative number.
+
+## Mental model
+
+Notice that $2 < 5$. Multiply both sides by $-1$: $-2$ sits to the **right** of $-5$, so $-2 > -5$. Negation flips the number line like a mirror, which reverses every comparison.
+
+## Worked example 1: Dividing by a negative coefficient
+
+Solve $7 - 3x \le 19$.
+
+Subtract $7$ from both sides:
+
+$$-3x \le 12.$$
+
+Divide both sides by $-3$ and flip the inequality sign:
+
+$$x \ge -4.$$
+
+Check a test point: at $x = 0$ (which satisfies $x \ge -4$), $7 - 0 = 7 \le 19$. At $x = -5$, $7 + 15 = 22 \not\le 19$.
+
+## Worked example 2: Compound inequalities
+
+Solve $-5 < 2x + 1 \le 9$.
+
+Apply every step to all three parts. Subtract $1$: $-6 < 2x \le 8$. Divide by $2$:
+
+$$-3 < x \le 4, \quad \text{or } (-3, 4].$$
+
+## A faded example
+
+Solve $-2x + 5 > 11$.
+
+Subtract $5$: $-2x > \_\_$. Divide by $-2$ and reverse the sign: $x \_\_ -3$.
+
+## Explain it back
+
+Why should you avoid multiplying both sides of $\frac{1}{x} < 2$ by $x$ without splitting cases? State the sign issue in one sentence.

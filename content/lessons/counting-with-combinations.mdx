@@ -1,0 +1,59 @@
+---
+id: counting-with-combinations
+title: Counting with combinations
+summary: Count unordered selections and connect combinations to probability models.
+path: probability
+order: 2
+prerequisites:
+  - counting-with-permutations
+estimatedMinutes: 10
+outcomes:
+  - Count unordered subsets using binomial coefficients.
+  - Handle "at least one" selections using complementary counting.
+  - Connect subset counts to equally likely sample spaces.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Counting and Probability
+    url: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
+    licence: CC BY 4.0
+misconceptionTags:
+  - double-counts-ordered-selections
+  - forgets-complement-shortcut
+published: true
+---
+
+# Selecting a group without rank
+
+When choosing a committee, a sample of observations, or a subset of cards, only **who is in the group** matters—not the order in which they were picked.
+
+## Mental model
+
+Every unordered group of size $k$ corresponds to $k!$ different ordered sequences. Therefore the number of combinations is the permutation count divided by $k!$:
+
+$$\binom{n}{k} = \frac{n!}{k!(n - k)!}.$$
+
+## Worked example 1: Committee with a role split
+
+From $6$ statisticians and $4$ engineers, choose a team of $4$ containing exactly $2$ statisticians and $2$ engineers.
+
+Choose the statisticians and engineers independently, then multiply:
+
+$$\binom{6}{2}\binom{4}{2} = 15 \times 6 = 90.$$
+
+## Worked example 2: Complementary counting for "at least one"
+
+From the same $10$ people, how many teams of $4$ contain **at least one** engineer?
+
+Instead of summing cases ($1, 2, 3,$ or $4$ engineers), subtract the single excluded case (all $4$ are statisticians) from all possible teams:
+
+$$\binom{10}{4} - \binom{6}{4} = 210 - 15 = 195.$$
+
+## A faded example
+
+A bag holds $5$ red balls and $3$ green balls. Two balls are drawn at random without replacement.
+
+The total number of unordered pairs is $\binom{8}{2} = \_\_$. The number of pairs with one of each colour is $\binom{5}{1}\binom{3}{1} = \_\_$. Thus the probability is $\_\_/28$.
+
+## Explain it back
+
+Why does calculating $\binom{n}{1}\binom{n-1}{1}$ overcount pairs from the same pool, whereas $\binom{n}{2}$ does not?

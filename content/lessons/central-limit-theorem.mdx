@@ -1,0 +1,57 @@
+---
+id: central-limit-theorem
+title: Central limit theorem
+summary: Use normal approximations for sums and averages under suitable conditions.
+path: probability
+order: 33
+prerequisites:
+  - sampling-distributions
+estimatedMinutes: 10
+outcomes:
+  - State the approximate distribution of sample sum and sample mean for large n.
+  - Compute the standard error σ / √n accurately.
+  - Distinguish the population shape from the sampling distribution of the mean.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Central Limit Theorem for Sample Means
+    url: https://openstax.org/books/introductory-statistics/pages/7-1-the-central-limit-theorem-for-sample-means-averages
+    licence: CC BY 4.0
+misconceptionTags:
+  - omits-sqrt-n-in-standard-error
+  - believes-population-becomes-normal
+published: true
+---
+
+# Why averages settle into a bell curve
+
+Draw $n$ independent observations $X_1, \dots, X_n$ from a distribution with finite mean $\mu$ and finite variance $\sigma^2$. Even if the individual $X_i$ are skewed or discrete, the **sample mean** $\bar{X} = \frac{1}{n}\sum X_i$ approaches a normal distribution as $n$ grows:
+
+$$\bar{X} \approx \mathcal{N}\!\left(\mu,\; \frac{\sigma^2}{n}\right), \qquad \sum_{i=1}^n X_i \approx \mathcal{N}(n\mu,\; n\sigma^2).$$
+
+## Mental model
+
+Averaging cancels extreme positive and negative fluctuations against one another. Notice that **spread shrinks by $\sqrt{n}$**, not $n$: quadrupling sample size cuts the standard error $\sigma/\sqrt{n}$ in half.
+
+## Worked example 1: Standard error of a sample mean
+
+Service times have mean $\mu = 12$ minutes and standard deviation $\sigma = 6$ minutes. For a random sample of $n = 36$ requests, approximate $P(\bar{X} > 13.5)$ given $\Phi(1.5) \approx 0.9332$.
+
+First compute the standard error of $\bar{X}$:
+
+$$\mathrm{SE} = \frac{\sigma}{\sqrt{n}} = \frac{6}{\sqrt{36}} = 1.$$
+
+Standardise: $z = \frac{13.5 - 12}{1} = 1.5$, so $P(\bar{X} > 13.5) \approx 1 - \Phi(1.5) = 0.0668$.
+
+## Worked example 2: Sum of i.i.d. variables
+
+Each packet takes $E[X_i] = 2$ ms with $\mathrm{SD}(X_i) = 0.5$ ms ($\sigma^2 = 0.25$). For $100$ independent packets, the total time $S_{100}$ has mean $200$ ms and variance $100 \times 0.25 = 25$, so $\mathrm{SD}(S_{100}) = 5$ ms.
+
+## A faded example
+
+A sample of $n = 64$ comes from a population with $\mu = 20$ and $\sigma = 16$.
+
+The standard error of $\bar{X}$ is $\frac{16}{\sqrt{\_\_}} = \_\_$. Thus $z$ for $\bar{X} = 24$ is $\frac{24 - 20}{\_\_} = \_\_$.
+
+## Explain it back
+
+If you collect $10{,}000$ observations from an exponential distribution, does the histogram of individual values look normal, or does the distribution of $\bar{X}$ across repeated samples look normal?

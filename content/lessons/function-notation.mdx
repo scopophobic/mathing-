@@ -1,0 +1,53 @@
+---
+id: function-notation
+title: Function notation
+summary: Evaluate and rearrange functions without confusing inputs, outputs, and multiplication.
+path: foundations
+order: 9
+prerequisites:
+  - functions-as-machines
+estimatedMinutes: 8
+outcomes:
+  - Interpret f(x) as an output rule rather than f times x.
+  - Substitute algebraic expressions cleanly into a function definition.
+  - Respect domain restrictions created by denominators and even roots.
+contentVersion: 1
+sources:
+  - title: OpenStax College Algebra, Functions and Function Notation
+    url: https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation
+    licence: CC BY 4.0
+misconceptionTags:
+  - treats-function-as-multiplication
+  - ignores-domain-restriction
+published: true
+---
+
+# Reading the input slot
+
+In $f(x)$, the parentheses do not mean multiplication. They hold the **input slot**: whatever expression sits inside the parentheses replaces every $x$ in the rule.
+
+## Mental model
+
+Read $f(x) = x^2 - 3x$ as $f(\square) = (\square)^2 - 3(\square)$. Keeping parentheses around the slot prevents sign errors when substituting negative numbers or sums like $x + h$.
+
+## Worked example 1: Substituting expressions
+
+Let $f(x) = 2x^2 - x + 1$. Find $f(a + 1)$.
+
+Replace every $x$ with $(a+1)$:
+
+$$f(a+1) = 2(a+1)^2 - (a+1) + 1 = 2(a^2 + 2a + 1) - a - 1 + 1 = 2a^2 + 3a + 2.$$
+
+## Worked example 2: Domain before simplification
+
+Consider $g(x) = \frac{x^2 - 9}{x - 3}$.
+
+Even though $\frac{(x-3)(x+3)}{x-3}$ simplifies to $x + 3$ for $x \ne 3$, the original rule divides by $x - 3$. Therefore $x = 3$ is **outside the domain** of $g$.
+
+## A faded example
+
+If $h(x) = \frac{1}{\sqrt{x - 2}}$, the expression inside the square root must be strictly positive because it sits in a denominator. Thus $x - 2 > \_\_$, giving domain $x > \_\_$.
+
+## Explain it back
+
+Why is $f(x + h)$ generally not equal to $f(x) + f(h)$? Give a quick counterexample in one sentence.

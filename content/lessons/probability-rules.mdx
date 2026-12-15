@@ -1,0 +1,59 @@
+---
+id: probability-rules
+title: Probability rules
+summary: Combine events using complements, unions, and intersections.
+path: probability
+order: 4
+prerequisites:
+  - sample-spaces-and-events
+estimatedMinutes: 10
+outcomes:
+  - Apply the complement rule P(A^c) = 1 - P(A).
+  - Use inclusion-exclusion for unions without double-counting intersections.
+  - Translate English phrases ("neither", "both", "at least one") into set notation.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Two Basic Rules of Probability
+    url: https://openstax.org/books/introductory-statistics/pages/3-3-two-basic-rules-of-probability
+    licence: CC BY 4.0
+misconceptionTags:
+  - adds-overlapping-probabilities-without-subtracting
+  - misreads-neither-nor
+published: true
+---
+
+# Adding without counting twice
+
+Probability behaves like **area** on a total canvas of size $1$. When two event regions overlap, adding their areas counts the shared overlap twice—so you subtract it once.
+
+## Mental model
+
+For any two events $A$ and $B$:
+
+$$P(A \cup B) = P(A) + P(B) - P(A \cap B), \qquad P(A^c) = 1 - P(A).$$
+
+And by De Morgan's law, “neither $A$ nor $B$” is $(A \cup B)^c = A^c \cap B^c$, whose probability is $1 - P(A \cup B)$.
+
+## Worked example 1: Union and intersection
+
+In a group of students, $P(A) = 0.6$ study probability, $P(B) = 0.5$ study linear algebra, and $P(A \cap B) = 0.3$ study both. Find the probability a student studies at least one of the two, and neither.
+
+$$P(A \cup B) = 0.6 + 0.5 - 0.3 = 0.8.$$
+
+Then $P(\text{neither}) = 1 - 0.8 = 0.2$.
+
+## Worked example 2: Isolating "only A"
+
+Using the same numbers, what is the probability a student studies **only** probability ($A \cap B^c$)?
+
+Remove the overlap from $A$: $P(A \cap B^c) = P(A) - P(A \cap B) = 0.6 - 0.3 = 0.3$.
+
+## A faded example
+
+Suppose $P(A) = 0.4$, $P(B) = 0.35$, and $P(A \cup B) = 0.60$.
+
+Rearranging inclusion–exclusion gives $P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0.4 + 0.35 - \_\_ = \_\_$.
+
+## Explain it back
+
+Why can $P(A) + P(B)$ exceed $1$ even though $P(A \cup B)$ can never exceed $1$?

@@ -1,0 +1,60 @@
+---
+id: counting-with-permutations
+title: Counting with permutations
+summary: Count ordered arrangements while handling repeated objects and constrained positions.
+path: probability
+order: 1
+prerequisites: []
+estimatedMinutes: 10
+outcomes:
+  - Decide when order matters in a counting problem.
+  - Apply factorial arrangements, k-permutations, and corrections for identical objects.
+  - Handle adjacent or restricted positions systematically.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Counting Principles
+    url: https://openstax.org/books/introductory-statistics/pages/3-1-terminology
+    licence: CC BY 4.0
+misconceptionTags:
+  - confuses-order-and-selection
+  - forgets-identical-object-division
+published: true
+---
+
+# When order changes the outcome
+
+Before writing any formula, ask one question: **does swapping two chosen items create a different outcome?** Whenever the answer is yes, you are counting arrangements (permutations).
+
+## Mental model
+
+Build arrangements **slot by slot**. For $n$ distinct items placed into $k$ ordered slots without replacement, the first slot has $n$ choices, the next has $n - 1$, down to $n - k + 1$:
+
+$$P(n, k) = \frac{n!}{(n - k)!}.$$
+
+If some objects are identical, divide out the internal rearrangements of each identical group so they are not counted multiple times.
+
+## Worked example 1: Constrained slots first
+
+How many 3-digit numbers greater than $500$ can be formed from $\{2, 4, 5, 7, 9\}$ without repetition?
+
+Fill the **most constrained slot** first. The hundreds digit must be $5, 7,$ or $9$ ($3$ choices). After picking it, $4$ digits remain for the tens place and $3$ for the units place:
+
+$$3 \times 4 \times 3 = 36.$$
+
+## Worked example 2: Repeated letters
+
+How many distinct arrangements exist for the letters of `DATA`?
+
+There are $4$ letters in total, with `A` repeated twice. Treat all $4$ as distinct ($4!$), then divide by $2!$ for the two indistinguishable `A`s:
+
+$$\frac{4!}{2!} = \frac{24}{2} = 12.$$
+
+## A faded example
+
+Four students—A, B, C, and D—sit in a row, and A and B must sit next to each other.
+
+Treat $(AB)$ as a single block alongside C and D, giving $3!$ arrangements of the $3$ units. Inside the block, A and B can swap in $\_\_$ ways. Total valid arrangements: $3! \times \_\_ = \_\_$.
+
+## Explain it back
+
+Why do we divide by $k!$ when identical objects appear, rather than subtracting $k$?

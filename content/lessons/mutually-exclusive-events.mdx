@@ -1,0 +1,52 @@
+---
+id: mutually-exclusive-events
+title: Mutually exclusive events
+summary: Recognise events that cannot occur together without confusing exclusivity with independence.
+path: probability
+order: 5
+prerequisites:
+  - probability-rules
+estimatedMinutes: 8
+outcomes:
+  - Identify mutually exclusive (disjoint) events via A ∩ B = ∅.
+  - Simplify P(A ∪ B) to P(A) + P(B) when events are disjoint.
+  - Distinguish impossibility of co-occurrence from statistical independence.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Independent and Mutually Exclusive Events
+    url: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
+    licence: CC BY 4.0
+misconceptionTags:
+  - confuses-independent-and-exclusive
+published: true
+---
+
+# Events that cannot share an outcome
+
+Two events $A$ and $B$ are **mutually exclusive** (disjoint) when they share **zero outcomes**: $A \cap B = \emptyset$, so $P(A \cap B) = 0$.
+
+## Mental model
+
+If one outcome happens, the other is ruled out immediately. That makes mutual exclusivity the **strongest kind of dependence**: learning $A$ occurred drops the chance of $B$ to zero!
+
+## Worked example 1: Disjoint events on a single roll
+
+Roll one fair six-sided die. Let $A = \{2, 4\}$ and $B = \{1, 3, 5\}$.
+
+Because $A \cap B = \emptyset$, $P(A \cap B) = 0$. Therefore:
+
+$$P(A \cup B) = P(A) + P(B) = \frac{2}{6} + \frac{3}{6} = \frac{5}{6}.$$
+
+## Worked example 2: Why disjoint events with positive probability are not independent
+
+Suppose $P(A) = 0.3$ and $P(B) = 0.4$, and $A, B$ are mutually exclusive.
+
+For independence, we would need $P(A \cap B) = P(A)P(B) = 0.12$. Instead, mutual exclusivity forces $P(A \cap B) = 0 \ne 0.12$. Thus positive-probability disjoint events are **dependent**, never independent.
+
+## A faded example
+
+If $A$ and $B$ are mutually exclusive with $P(A) = 0.25$ and $P(A \cup B) = 0.70$, then $P(A \cap B) = \_\_$ and $P(B) = \_\_$.
+
+## Explain it back
+
+In plain words, if $A$ and $B$ both have non-zero probability and are mutually exclusive, why does knowing $A$ occurred change $P(B)$?

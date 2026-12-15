@@ -1,0 +1,59 @@
+---
+id: continuity
+title: Continuity
+summary: Connect limits, function values, and unbroken local behaviour.
+path: calculus
+order: 3
+prerequisites:
+  - limits
+estimatedMinutes: 9
+outcomes:
+  - Verify the three-part continuity condition at x = a.
+  - Classify removable holes, jump discontinuities, and infinite asymptotes.
+  - Apply the Intermediate Value Theorem to locate roots on closed intervals.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.01SC Single Variable Calculus, Continuity
+    url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - forgets-limit-must-equal-value
+  - assumes-continuity-implies-differentiability
+published: true
+---
+
+# Three checks for no break
+
+A function $f$ is **continuous at $x = a$** if and only if three things hold simultaneously:
+
+1. $f(a)$ is **defined**.
+2. $\lim_{x \to a} f(x)$ **exists** (left limit equals right limit).
+3. $\lim_{x \to a} f(x) = f(a)$ (the limit actually lands on the point).
+
+## Mental model
+
+Continuity means **no jump, no hole, and no vertical blow-up**. Every polynomial is continuous everywhere, and rational functions are continuous everywhere their denominator is non-zero. Remember: every differentiable function is continuous, **but** continuity does not guarantee differentiability (sharp corners like $|x|$ are continuous yet not differentiable at $0$).
+
+## Worked example 1: Choosing a parameter to patch a piecewise function
+
+Let $f(x) = \begin{cases} x^2 + 1 & x < 2 \\ kx + 1 & x \ge 2 \end{cases}$. Find $k$ so $f$ is continuous at $x = 2$.
+
+Match left limit, right limit, and value at $x = 2$:
+
+$$\lim_{x \to 2^-} f(x) = 2^2 + 1 = 5, \qquad f(2) = \lim_{x \to 2^+} f(x) = 2k + 1.$$
+
+Setting $2k + 1 = 5$ gives $k = 2$.
+
+## Worked example 2: Intermediate Value Theorem (IVT)
+
+Let $g(x) = x^3 - x - 1$. Notice $g$ is continuous, $g(1) = -1 < 0$, and $g(2) = 5 > 0$. By IVT, there must be at least one root $c \in (1, 2)$ where $g(c) = 0$.
+
+## A faded example
+
+Suppose $h(x) = \frac{x^2 - 4}{x - 2}$ for $x \ne 2$, and $h(2) = c$.
+
+Since $\lim_{x \to 2} h(x) = \lim_{x \to 2} (x + 2) = \_\_$, choosing $c = \_\_$ removes the discontinuity.
+
+## Explain it back
+
+Give one example of a function that is continuous at $x = 0$ but **not** differentiable at $x = 0$, and explain why in one sentence.

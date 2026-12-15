@@ -1,0 +1,56 @@
+---
+id: gaussian-elimination
+title: Gaussian elimination
+summary: Track pivots, elimination multipliers, and back substitution systematically.
+path: linear-algebra
+order: 12
+prerequisites:
+  - row-reduction
+estimatedMinutes: 11
+outcomes:
+  - Reduce an augmented matrix [A | b] to row echelon form using row operations.
+  - Identify pivot columns, free variables, and inconsistent pivot rows [0 ... 0 | c].
+  - Perform back substitution accurately without arithmetic drift.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.06 Linear Algebra, Elimination with Matrices
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - divides-by-zero-pivot
+  - applies-column-ops-to-solve-system
+published: true
+---
+
+# Clearing variables top to bottom
+
+Gaussian elimination transforms $Ax = b$ into an upper-triangular system $Ux = c$ using only operations that preserve the exact solution set: **swap two rows**, **scale a row by a non-zero number**, or **add a multiple of one row to another**.
+
+## Mental model
+
+Each non-zero leading entry in a row is a **pivot**. Elimination creates zeros **below** every pivot so the bottom equation has the fewest variables, allowing clean back substitution upward.
+
+## Worked example 1: Unique solution in 3×3
+
+Solve:
+
+$$\left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 2 & 5 & 0 & 10 \\ -1 & 0 & 4 & 5 \end{array}\right]$$
+
+Subtract $2 R_1$ from $R_2$, and add $R_1$ to $R_3$:
+
+$$\left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 0 & 1 & 2 & 4 \\ 0 & 2 & 3 & 8 \end{array}\right] \xrightarrow{R_3 \leftarrow R_3 - 2R_2} \left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 0 & 1 & 2 & 4 \\ 0 & 0 & -1 & 0 \end{array}\right].$$
+
+Back substitute: $-z = 0 \implies z = 0$; $y + 2(0) = 4 \implies y = 4$; $x + 8 - 0 = 3 \implies x = -5$.
+
+## Worked example 2: Detecting inconsistency vs free variables
+
+- A reduced row $[0\;\; 0\;\; 0 \mid 5]$ means $0 = 5$: **no solution**.
+- A row $[0\;\; 0\;\; 0 \mid 0]$ alongside a column without a pivot signals a **free variable** (infinitely many solutions, provided no inconsistent row exists).
+
+## A faded example
+
+When eliminating $[2\;\; 4 \mid 6]$ and $[4\;\; 8 \mid k]$ via $R_2 \leftarrow R_2 - 2 R_1$, the second row becomes $[0\;\; 0 \mid k - \_\_]$. Thus the system is consistent only when $k = \_\_$.
+
+## Explain it back
+
+Why can you swap rows when solving $Ax = b$, whereas swapping columns of $A$ changes which variable each coefficient multiplies?

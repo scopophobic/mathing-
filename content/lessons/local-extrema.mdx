@@ -1,0 +1,58 @@
+---
+id: local-extrema
+title: Local extrema
+summary: Find and classify candidates for maxima and minima.
+path: calculus
+order: 10
+prerequisites:
+  - increasing-decreasing-and-curvature
+estimatedMinutes: 11
+outcomes:
+  - Find all critical points where f'(x) = 0 or f'(x) is undefined inside the domain.
+  - Classify candidates with the first-derivative sign test and second-derivative test.
+  - Recognise saddle/inflection points where f'(x) = 0 is neither a maximum nor a minimum.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.01SC Single Variable Calculus, Applications of Differentiation
+    url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - assumes-every-stationary-point-is-extremum
+  - ignores-undefined-derivative-critical-point
+published: true
+---
+
+# Stationary points are candidates, not verdicts
+
+A **critical point** of $f$ is an interior domain point $c$ where **$f'(c) = 0$ or $f'(c)$ does not exist**. Every local maximum or minimum must occur at a critical point (or a domain endpoint), **yet not every critical point is an extremum**.
+
+## Mental model
+
+At $f'(c) = 0$, the tangent is flat:
+- If $f''(c) > 0$, the curve holds water (concave up) $\implies$ **local minimum**.
+- If $f''(c) < 0$, the curve sheds water (concave down) $\implies$ **local maximum**.
+- If $f''(c) = 0$, the test is inconclusive—check whether $f'(x)$ actually **changes sign** across $c$! For example, $f(x) = x^3$ has $f'(0) = 0$ and $f''(0) = 0$, and $f'(x) = 3x^2 \ge 0$ never turns negative, so $0$ is an inflection point, not an extremum.
+
+## Worked example 1: Finding and classifying critical points
+
+Find and classify the local extrema of $f(x) = x^3 - 3x^2 - 9x + 2$.
+
+Compute $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0$, giving critical points $x = -1$ and $x = 3$.
+
+Check $f''(x) = 6x - 6$:
+- At $x = -1$: $f''(-1) = -12 < 0 \implies$ **local maximum** ($f(-1) = 7$).
+- At $x = 3$: $f''(3) = 12 > 0 \implies$ **local minimum** ($f(3) = -25$).
+
+## Worked example 2: Critical point where derivative does not exist
+
+$g(x) = |x - 4|$ has no point with $g'(x) = 0$, yet $g'(4)$ does not exist and $x = 4$ is a global minimum!
+
+## A faded example
+
+For $h(x) = x^4 - 4x^3$, $h'(x) = 4x^2(x - 3) = 0$ gives $x = 0$ and $x = 3$.
+
+Using $h''(x) = 12x^2 - 24x$: at $x = 3$, $h''(3) = \_\_ > 0$ (local minimum). At $x = 0$, $h''(0) = 0$, and $h'(x) = 4x^2(x-3)$ stays negative just left and right of $0$, so $x = 0$ is \_\_\_.
+
+## Explain it back
+
+Why must you check points where $f'(x)$ is undefined—and why isn't $f'(c) = 0$ alone enough to declare a minimum or maximum?

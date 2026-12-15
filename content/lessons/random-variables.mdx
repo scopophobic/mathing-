@@ -1,0 +1,56 @@
+---
+id: random-variables
+title: Random variables
+summary: Represent numerical outcomes of random experiments.
+path: probability
+order: 10
+prerequisites:
+  - bayes-rule
+estimatedMinutes: 9
+outcomes:
+  - Distinguish a random variable (a function on outcomes) from an event.
+  - Identify the support (possible numerical values) of X.
+  - Translate events like {X <= 2} back into sample-space outcomes.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Discrete Random Variables
+    url: https://openstax.org/books/introductory-statistics/pages/4-1-probability-distribution-function-pdf-for-a-discrete-random-variable
+    licence: CC BY 4.0
+misconceptionTags:
+  - treats-random-variable-as-event
+  - confuses-value-with-probability
+published: true
+---
+
+# Numbers attached to outcomes
+
+A **random variable** $X$ is a deterministic function that assigns a real number $X(\omega)$ to every outcome $\omega$ in the sample space $\Omega$. The randomness sits in which $\omega$ happens, not in the mapping rule.
+
+## Mental model
+
+An event is a **subset** of outcomes (e.g., $\{HH, HT, TH\}$). A random variable is a **measurement** on each outcome (e.g., $X = \text{number of heads}$). Statements like $X = 1$ or $X \ge 2$ carve out events in $\Omega$.
+
+## Worked example 1: Mapping coin flips
+
+Toss a fair coin three times ($8$ equally likely outcomes). Let $X$ count the number of Heads minus the number of Tails.
+
+- $HHH \mapsto 3 - 0 = 3$
+- $HHT, HTH, THH \mapsto 2 - 1 = 1$
+- $HTT, THT, TTH \mapsto 1 - 2 = -1$
+- $TTT \mapsto 0 - 3 = -3$
+
+The support of $X$ is $\{-3, -1, 1, 3\}$, and $P(X = 1) = \frac{3}{8}$.
+
+## Worked example 2: Discrete vs continuous support
+
+Let $N$ be the number of servers busy ($N \in \{0, 1, \dots, 10\}$) and $T$ be the wait time in seconds ($T \in [0, \infty)$). $N$ is discrete (countable values with point masses $P(N=k)$); $T$ is continuous (single points have $P(T=t)=0$, and intervals carry probability).
+
+## A faded example
+
+Roll two fair four-sided dice ($16$ outcomes) and let $M = \max(D_1, D_2)$.
+
+The possible values of $M$ are $\{1, 2, 3, 4\}$. Only $(1,1)$ gives $M = 1$, while $(1,2), (2,1), (2,2)$ give $M = 2$, so $P(M \le 2) = \_\_/16$.
+
+## Explain it back
+
+Why is writing "$P(X)$" incomplete unless you specify a value or condition like $P(X = 2)$ or $P(X > 0)$?

@@ -7,11 +7,18 @@ import { questions } from "../lib/content/question-bank";
 
 const lessonDirectory = path.join(process.cwd(), "content", "lessons");
 const ids = new Set<string>();
+const publishedMdxIds = new Set<string>();
 for (const file of fs.readdirSync(lessonDirectory).filter((name) => name.endsWith(".mdx"))) {
   const { data } = matter(fs.readFileSync(path.join(lessonDirectory, file), "utf8"));
   const lesson = lessonFrontmatterSchema.parse(data);
   if (ids.has(lesson.id)) throw new Error(`Duplicate lesson id: ${lesson.id}`);
   ids.add(lesson.id);
+  if (lesson.published) publishedMdxIds.add(lesson.id);
+}
+for (const lesson of curriculum) {
+  if (lesson.published && !publishedMdxIds.has(lesson.id)) {
+    throw new Error(`Published curriculum lesson missing MDX file: ${lesson.id}`);
+  }
 }
 questions.forEach((question) => questionSchema.parse(question));
 for (const question of questions) if (!curriculum.some((lesson) => lesson.id === question.lessonId)) throw new Error(`Unknown lesson for ${question.id}`);

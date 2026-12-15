@@ -1,0 +1,57 @@
+---
+id: independence
+title: Independence
+summary: Distinguish independent events from mutually exclusive events.
+path: probability
+order: 8
+prerequisites:
+  - conditional-probability
+estimatedMinutes: 9
+outcomes:
+  - Test independence using P(A | B) = P(A) and P(A ∩ B) = P(A)P(B).
+  - Verify whether pairwise independence implies mutual independence.
+  - Avoid confusing disjoint events with independent events.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Independent and Mutually Exclusive Events
+    url: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
+    licence: CC BY 4.0
+misconceptionTags:
+  - confuses-independent-and-exclusive
+  - assumes-pairwise-implies-mutual
+published: true
+---
+
+# When new information changes nothing
+
+Two events $A$ and $B$ are **independent** when knowing $B$ happened does not alter the probability of $A$:
+
+$$P(A \mid B) = P(A) \quad \Longleftrightarrow \quad P(A \cap B) = P(A)P(B).$$
+
+## Mental model
+
+Independence is about **proportion**, not separation. Inside the smaller world $B$, the fraction of outcomes belonging to $A$ equals the fraction of $A$ in the whole sample space.
+
+## Worked example 1: Testing independence from a table
+
+Draw one card from a standard $52$-card deck. Let $A = \text{Ace}$ and $B = \text{Heart}$.
+
+$P(A) = \frac{4}{52} = \frac{1}{13}$, $P(B) = \frac{13}{52} = \frac{1}{4}$, and $P(A \cap B) = \frac{1}{52}$. Since
+
+$$P(A)P(B) = \frac{1}{13} \cdot \frac{1}{4} = \frac{1}{52} = P(A \cap B),$$
+
+being an Ace and being a Heart are independent.
+
+## Worked example 2: Pairwise is not enough for three events
+
+Toss two fair coins. Let $E_1$: first coin is Heads, $E_2$: second coin is Heads, $E_3$: both coins match. Each pair has probability $\frac{1}{4} = \frac{1}{2}\cdot\frac{1}{2}$ (pairwise independent), yet $P(E_1 \cap E_2 \cap E_3) = \frac{1}{4} \ne \frac{1}{8} = P(E_1)P(E_2)P(E_3)$.
+
+## A faded example
+
+Given $P(A) = 0.5$, $P(B) = 0.4$, and $A, B$ are independent, compute $P(A \cup B)$.
+
+First find $P(A \cap B) = 0.5 \times 0.4 = \_\_$. Then $P(A \cup B) = 0.5 + 0.4 - \_\_ = \_\_$.
+
+## Explain it back
+
+What exact test separates "independent" from "mutually exclusive"? State both equations.

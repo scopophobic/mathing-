@@ -1,0 +1,53 @@
+---
+id: linear-independence
+title: Linear independence
+summary: Detect redundant directions and understand why independence matters.
+path: linear-algebra
+order: 16
+prerequisites:
+  - linear-combinations-and-span
+estimatedMinutes: 10
+outcomes:
+  - Test linear independence via the homogeneous equation c₁v₁ + ... + cₖvₖ = 0.
+  - Spot immediate dependence cues (zero vector, scalar multiples, more vectors than dimension).
+  - Connect independent columns of A to uniqueness of Ax = b.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.06 Linear Algebra, Independence, Basis, and Dimension
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - checks-only-pairwise-multiples
+  - ignores-homogeneous-equation
+published: true
+---
+
+# Zero redundant directions
+
+Vectors $v_1, \dots, v_k$ are **linearly independent** if the only way to combine them to get the zero vector is the trivial choice $c_1 = c_2 = \dots = c_k = 0$.
+
+## Mental model
+
+Dependence means **at least one vector sits inside the span of the others**—it adds no new reach. Note that checking pairs alone is not enough: $(1,0), (0,1), (1,1)$ has no pair that is a scalar multiple of another, yet $(1,0) + (0,1) - (1,1) = (0,0)$, so all three together are dependent!
+
+## Worked example 1: Testing three vectors in $\mathbb{R}^3$
+
+Are $v_1 = (1, 1, 0)$, $v_2 = (0, 1, 1)$, and $v_3 = (1, 2, 1)$ independent?
+
+Notice $v_1 + v_2 = (1, 2, 1) = v_3$, so $1\cdot v_1 + 1\cdot v_2 - 1\cdot v_3 = 0$. Because non-zero coefficients yield $0$, the vectors are **linearly dependent**.
+
+## Worked example 2: Pigeonhole shortcut in $\mathbb{R}^n$
+
+Can $4$ vectors in $\mathbb{R}^3$ ever be linearly independent?
+
+No. Placing $4$ vectors as columns of a $3 \times 4$ matrix gives at most $3$ pivots, leaving at least $4 - 3 = 1$ free variable in $Ax = 0$. Thus a non-trivial combination always exists.
+
+## A faded example
+
+Check independence of $(1, 2)$ and $(3, k)$.
+
+The second vector is a multiple of the first only when $3/1 = k/2$, i.e., $k = \_\_$. For every $k \ne \_\_$, the two vectors are linearly independent.
+
+## Explain it back
+
+If the columns of $A$ are linearly independent, what does that tell you about the null space of $A$ and the uniqueness of solutions to $Ax = b$?

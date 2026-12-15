@@ -1,0 +1,56 @@
+---
+id: systems-of-equations
+title: Systems of equations
+summary: Represent simultaneous linear constraints algebraically and geometrically.
+path: linear-algebra
+order: 10
+prerequisites:
+  - projection-matrices
+estimatedMinutes: 10
+outcomes:
+  - Translate linear equations into Ax = b and augmented matrix [A | b].
+  - Interpret solutions via intersecting hyperplanes (row picture) and combinations of columns (column picture).
+  - Recognise unique, empty, and infinite solution sets.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.06 Linear Algebra, Geometry of Linear Equations
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - forgets-column-picture
+  - expects-always-unique-solution
+published: true
+---
+
+# Two ways to see $Ax = b$
+
+Every linear system $Ax = b$ has two complementary pictures:
+
+1. **Row picture:** each row is a line or plane; solutions are points where **all** planes intersect.
+2. **Column picture:** $x_1 a_1 + x_2 a_2 + \dots + x_n a_n = b$ asks whether $b$ can be built as a **linear combination of the columns** of $A$.
+
+## Mental model
+
+Two lines in $\mathbb{R}^2$ can cross at one point (unique solution), run parallel without touching (no solution), or lie right on top of each other (infinitely many solutions). No linear system ever has *exactly two* solutions!
+
+## Worked example 1: Row vs column view
+
+Consider:
+
+$$\begin{cases} x + y = 5 \\ 2x - y = 1 \end{cases} \quad \Longleftrightarrow \quad x\begin{bmatrix}1\\2\end{bmatrix} + y\begin{bmatrix}1\\-1\end{bmatrix} = \begin{bmatrix}5\\1\end{bmatrix}.$$
+
+Adding the two rows gives $3x = 6 \implies x = 2, y = 3$. In the column picture, $2\begin{bmatrix}1\\2\end{bmatrix} + 3\begin{bmatrix}1\\-1\end{bmatrix} = \begin{bmatrix}5\\1\end{bmatrix}$.
+
+## Worked example 2: Inconsistent parallel rows
+
+$$\begin{cases} x - 2y = 3 \\ 2x - 4y = 5 \end{cases}$$
+
+Doubling the first row gives $2x - 4y = 6$, which contradicts $2x - 4y = 5$. The left-hand columns are proportional, and $\begin{bmatrix}3\\5\end{bmatrix}$ does not lie in their span.
+
+## A faded example
+
+For the homogeneous system $Ax = 0$, the zero vector $x = 0$ is **always** a solution. If $A$ has a non-trivial solution $v \ne 0$, then $c v$ is also a solution for every scalar $c$, giving $\_\_$ solutions.
+
+## Explain it back
+
+In the column picture of $Ax = b$, what geometric property determines whether $Ax = b$ has at least one solution?

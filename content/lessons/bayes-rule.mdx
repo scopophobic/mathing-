@@ -1,0 +1,63 @@
+---
+id: bayes-rule
+title: Bayes' rule
+summary: Reverse a condition by combining prior information and likelihoods.
+path: probability
+order: 9
+prerequisites:
+  - independence
+estimatedMinutes: 12
+outcomes:
+  - Partition the sample space using the law of total probability.
+  - Reverse conditional probabilities from P(E | H) to P(H | E).
+  - Avoid base-rate neglect when interpreting positive test results.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Contingency Tables and Probability Trees
+    url: https://openstax.org/books/introductory-statistics/pages/3-4-contingency-tables
+    licence: CC BY 4.0
+misconceptionTags:
+  - reverses-conditional-direction
+  - base-rate-neglect
+published: true
+---
+
+# Reversing the direction of evidence
+
+Often you know how likely a symptom is **given** a cause, $P(E \mid H)$, and you need the probability of the cause **given** the symptom, $P(H \mid E)$. Bayes' rule flips the bar by weighing every way $E$ can occur.
+
+## Mental model
+
+Draw a frequency tree or $2\times 2$ table first. Out of all worlds where evidence $E$ appears ($P(E) = \sum_i P(H_i)P(E \mid H_i)$), Bayes' rule asks what fraction came from hypothesis $H$:
+
+$$P(H \mid E) = \frac{P(H)\,P(E \mid H)}{P(H)\,P(E \mid H) + P(H^c)\,P(E \mid H^c)}.$$
+
+## Worked example 1: Rare condition and diagnostic test
+
+A defect affects $1\%$ of sensors ($P(D)=0.01$). A test detects true defects $95\%$ of the time ($P(+\mid D)=0.95$) and falsely flags $4\%$ of healthy sensors ($P(+\mid D^c)=0.04$). Find $P(D \mid +)$.
+
+Compute the total probability of a positive flag:
+
+$$P(+) = (0.01)(0.95) + (0.99)(0.04) = 0.0095 + 0.0396 = 0.0491.$$
+
+Then:
+
+$$P(D \mid +) = \frac{0.0095}{0.0491} \approx 0.1935.$$
+
+Because the defect is rare, even a $95\%$ sensitive test yields mostly false positives!
+
+## Worked example 2: Two machines
+
+Machine $M_1$ produces $60\%$ of items with a $2\%$ error rate; $M_2$ produces $40\%$ with a $5\%$ error rate. Given a defective item, find $P(M_2 \mid \text{defect})$.
+
+$$P(\text{defect}) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.020 = 0.032 \implies P(M_2 \mid \text{defect}) = \frac{0.020}{0.032} = \frac{5}{8}.$$
+
+## A faded example
+
+Box A has $3$ red and $1$ blue ball; Box B has $1$ red and $3$ blue balls. A box is chosen fairly ($1/2$ each) and one ball is drawn, which is red.
+
+The prior-weighted red paths are $\frac{1}{2}\cdot\frac{3}{4} = \frac{3}{8}$ from A and $\frac{1}{2}\cdot\frac{1}{4} = \_\_$ from B. Thus $P(\text{Box A} \mid \text{red}) = \frac{3/8}{3/8 + \_\_} = \_\_$.
+
+## Explain it back
+
+Why can $P(A \mid B)$ be very small even when $P(B \mid A)$ is $0.99$?

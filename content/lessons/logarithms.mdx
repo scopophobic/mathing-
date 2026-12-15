@@ -1,0 +1,59 @@
+---
+id: logarithms
+title: Logarithms
+summary: Use logarithm laws and solve equations involving exponential growth.
+path: foundations
+order: 15
+prerequisites:
+  - exponential-functions
+estimatedMinutes: 10
+outcomes:
+  - Convert between exponential and logarithmic equations.
+  - Apply product, quotient, and power laws without splitting sums.
+  - Check logarithmic domain restrictions before accepting a root.
+contentVersion: 1
+sources:
+  - title: OpenStax College Algebra, Logarithmic Properties
+    url: https://openstax.org/books/college-algebra-2e/pages/6-5-logarithmic-properties
+    licence: CC BY 4.0
+misconceptionTags:
+  - splits-log-of-sum
+  - ignores-log-domain
+published: true
+---
+
+# Logarithms ask for the exponent
+
+A logarithm answers one direct question: **what power of the base produces this number?** Writing $y = \log_b(x)$ means $b^y = x$ (with $b > 0, b \ne 1$, and $x > 0$).
+
+## Mental model
+
+Because logarithms measure exponents, multiplying inputs **adds** exponents:
+
+$$\log_b(AB) = \log_b(A) + \log_b(B), \qquad \log_b\!\left(\frac{A}{B}\right) = \log_b(A) - \log_b(B), \qquad \log_b(A^k) = k\log_b(A).$$
+
+Notice there is **no** simplification for $\log_b(A + B)$.
+
+## Worked example 1: Solving an exponential equation
+
+Solve $3 \cdot 2^{x} = 48$.
+
+Isolate the exponential term first: $2^x = 16 = 2^4$, so $x = 4$. For non-exact powers such as $e^{2t} = 5$, take $\ln$ of both sides: $2t = \ln 5 \implies t = \frac{\ln 5}{2}$.
+
+## Worked example 2: Log-likelihood sums in statistics
+
+If a likelihood is $L(\theta) = \theta^3 (1-\theta)^2$, taking the natural log turns products into sums:
+
+$$\ln L(\theta) = 3\ln\theta + 2\ln(1-\theta).$$
+
+This separation is why log-likelihood is standard in estimation and optimisation.
+
+## A faded example
+
+Solve $\log_2(x) + \log_2(x - 2) = 3$.
+
+Combine into a single log: $\log_2(x(x - 2)) = 3$, so $x(x - 2) = 2^3 = \_\_$. Solving $x^2 - 2x - 8 = 0$ gives $x = 4$ or $x = -2$. Since the logarithm requires positive arguments, only $x = \_\_$ is valid.
+
+## Explain it back
+
+Why can $\ln(ab)$ be written as $\ln a + \ln b$, while $\ln(a+b)$ cannot be written as $\ln a + \ln b$?

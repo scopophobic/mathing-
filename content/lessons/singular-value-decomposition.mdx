@@ -1,0 +1,53 @@
+---
+id: singular-value-decomposition
+title: Singular value decomposition
+summary: Decompose any matrix into rotations and axis-wise scaling.
+path: linear-algebra
+order: 30
+prerequisites:
+  - symmetric-matrices
+estimatedMinutes: 12
+outcomes:
+  - Factor any m × n matrix A as UΣVᵀ with orthogonal U, V and non-negative singular values σᵢ.
+  - Relate singular values of A to the square roots of eigenvalues of AᵀA and AAᵀ.
+  - Connect the number of positive singular values to rank(A) and best rank-k approximation.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.06 Linear Algebra, Singular Value Decomposition
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - confuses-singular-values-with-eigenvalues
+  - assumes-svd-requires-square-matrix
+published: true
+---
+
+# Every matrix rotates, stretches, and rotates again
+
+Eigenvalues only exist for **square** matrices, and eigenvectors need not be perpendicular. The **Singular Value Decomposition (SVD)** works for **every** $m \times n$ matrix:
+
+$$A = U \Sigma V^T,$$
+
+where $V$ ($n \times n$) and $U$ ($m \times m$) are orthogonal matrices ($V^T V = I$, $U^T U = I$), and $\Sigma$ ($m \times n$) is diagonal with ordered non-negative **singular values** $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$.
+
+## Mental model
+
+SVD maps an orthonormal basis $\{v_i\}$ in $\mathbb{R}^n$ to an orthonormal basis $\{u_i\}$ in $\mathbb{R}^m$ scaled by $\sigma_i$: $A v_i = \sigma_i u_i$. Computing $A^T A = V (\Sigma^T \Sigma) V^T$ shows that **$\sigma_i = \sqrt{\lambda_i(A^T A)}$**, which are always real and non-negative!
+
+## Worked example 1: Singular values of a rectangular matrix
+
+Let $A = \begin{bmatrix}3 & 0\\0 & -2\\0 & 0\end{bmatrix}$.
+
+Compute $A^T A = \begin{bmatrix}9 & 0\\0 & 4\end{bmatrix}$. Its eigenvalues are $9$ and $4$, so the singular values of $A$ are $\sigma_1 = \sqrt{9} = 3$ and $\sigma_2 = \sqrt{4} = 2$. Notice that even though $A$ is $3 \times 2$ (and entry $-2$ is negative), singular values are always $\ge 0$.
+
+## Worked example 2: Rank and SVD vs eigenvalues
+
+The number of strictly positive singular values equals $\operatorname{rank}(A)$. Only when $A$ is symmetric positive semi-definite do singular values equal eigenvalues; for general square matrices, e.g. $\begin{bmatrix}0 & 2\\0 & 0\end{bmatrix}$, all eigenvalues are $0$, yet $\sigma_1 = 2 > 0$!
+
+## A faded example
+
+If $A$ is $4 \times 3$ and has singular values $\sigma_1 = 5$, $\sigma_2 = 1$, $\sigma_3 = 0$, then the eigenvalues of $A^T A$ are $25, 1, \_\_$, and $\operatorname{rank}(A) = \_\_$.
+
+## Explain it back
+
+Why can a non-zero square matrix have all eigenvalues equal to $0$ while still having a positive singular value $\sigma_1 > 0$?

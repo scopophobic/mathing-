@@ -1,0 +1,55 @@
+---
+id: limits
+title: Limits
+summary: Describe approaching behaviour without relying only on substitution.
+path: calculus
+order: 2
+prerequisites:
+  - change-and-average-rate
+estimatedMinutes: 10
+outcomes:
+  - Distinguish the limit as x approaches a from the value f(a).
+  - Resolve 0/0 indeterminate forms via factoring or conjugates.
+  - Test left-hand and right-hand limits for existence.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.01SC Single Variable Calculus, Limits
+    url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - stops-at-zero-over-zero
+  - ignores-one-sided-limits
+published: true
+---
+
+# Where the curve is heading, not what sits at the dot
+
+The limit $\lim_{x \to a} f(x) = L$ asks one question: **what value does $f(x)$ approach as $x$ gets arbitrarily close to $a$ from both sides ($x \ne a$)?** The value $f(a)$ itself might be different—or not exist at all!
+
+## Mental model
+
+If plugging in $x = a$ yields $0/0$, that is **not an answer** ("indeterminate form")—it means numerator and denominator both vanish at $a$, so a common factor may cancel for $x \ne a$. Also, a two-sided limit exists **only** when the left-hand limit ($x \to a^-$) and right-hand limit ($x \to a^+$) both exist and match.
+
+## Worked example 1: Cancelling a hole
+
+Evaluate $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$.
+
+Direct substitution gives $0/0$. Since $x \ne 3$ inside the limit, factor and cancel $(x - 3)$:
+
+$$\lim_{x \to 3} \frac{(x - 3)(x + 3)}{x - 3} = \lim_{x \to 3} (x + 3) = 6.$$
+
+## Worked example 2: When left and right disagree
+
+Check $\lim_{x \to 0} \frac{|x|}{x}$.
+
+For $x > 0$, $\frac{|x|}{x} = 1$; for $x < 0$, $\frac{|x|}{x} = -1$. Since $1 \ne -1$, the two-sided limit **does not exist**.
+
+## A faded example
+
+Evaluate $\lim_{x \to 0} \frac{\sin(5x)}{x}$.
+
+Recall $\lim_{u \to 0} \frac{\sin u}{u} = 1$. Rewrite $\frac{\sin(5x)}{x} = 5 \cdot \frac{\sin(5x)}{5x}$. As $x \to 0$, $u = 5x \to 0$, so the limit equals $\_\_$.
+
+## Explain it back
+
+Why can $\lim_{x \to a} f(x)$ exist even when $f(a)$ is undefined?

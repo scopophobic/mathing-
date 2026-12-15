@@ -123,16 +123,51 @@ const paths: Array<{ id: LessonSummary["path"]; title: string; seeds: Seed[] }> 
   ]},
 ];
 
-export const curriculum = paths.flatMap((path) => path.seeds.map(([title, summary], index) => ({
-  id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
-  path: path.id,
-  order: index + 1,
-  title,
-  summary,
-  prerequisites: index ? [path.seeds[index - 1][0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")] : [],
-  estimatedMinutes: 12,
-  contentVersion: 1,
-  published: title === "Conditional probability",
-} satisfies LessonSummary)));
+const publishedLessonIds = new Set([
+  "linear-equations",
+  "inequalities",
+  "function-notation",
+  "logarithms",
+  "counting-with-permutations",
+  "counting-with-combinations",
+  "probability-rules",
+  "mutually-exclusive-events",
+  "conditional-probability",
+  "independence",
+  "bayes-rule",
+  "random-variables",
+  "normal-distribution",
+  "expectation",
+  "variance-and-standard-deviation",
+  "central-limit-theorem",
+  "dot-product",
+  "systems-of-equations",
+  "gaussian-elimination",
+  "linear-independence",
+  "rank",
+  "nullity-and-rank-nullity",
+  "eigenvectors-and-eigenvalues",
+  "singular-value-decomposition",
+  "limits",
+  "continuity",
+  "derivative-rules",
+  "local-extrema",
+  "taylor-polynomials",
+]);
+
+export const curriculum = paths.flatMap((path) => path.seeds.map(([title, summary], index) => {
+  const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return {
+    id,
+    path: path.id,
+    order: index + 1,
+    title,
+    summary,
+    prerequisites: index ? [path.seeds[index - 1][0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")] : [],
+    estimatedMinutes: 12,
+    contentVersion: 1,
+    published: publishedLessonIds.has(id),
+  } satisfies LessonSummary;
+}));
 
 export const curriculumPaths = paths.map(({ id, title }) => ({ id, title, lessons: curriculum.filter((lesson) => lesson.path === id) }));

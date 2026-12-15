@@ -1,0 +1,61 @@
+---
+id: derivative-rules
+title: Derivative rules
+summary: Differentiate combinations of familiar functions efficiently.
+path: calculus
+order: 5
+prerequisites:
+  - derivative-from-first-principles
+estimatedMinutes: 10
+outcomes:
+  - Apply power, exponential, logarithm, product, and quotient rules accurately.
+  - Spot when rewriting an expression avoids messy quotient rules.
+  - Combine derivative rules cleanly with the chain rule.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.01SC Single Variable Calculus, Differentiation Rules
+    url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - differentiates-product-as-product-of-derivatives
+  - misapplies-quotient-sign
+published: true
+---
+
+# Products and quotients interact
+
+The derivative of a sum is the sum of derivatives, **but** products and quotients do not distribute the same way because both factors are changing at once:
+
+$$(fg)' = f'g + fg', \qquad \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}.$$
+
+## Mental model
+
+If a rectangle has width $f(x)$ and height $g(x)$, nudging $x$ changes the area by **two strips**: $f'g + fg'$. For quotients, keep the order **"low d-high minus high d-low, over low squared"** so the minus sign never flips.
+
+## Worked example 1: Product with an exponential
+
+Differentiate $h(x) = x^2 e^{3x}$.
+
+Using $(fg)' = f'g + fg'$ with $f(x) = x^2$ ($f' = 2x$) and $g(x) = e^{3x}$ ($g' = 3e^{3x}$ by chain rule):
+
+$$h'(x) = 2x e^{3x} + x^2 (3e^{3x}) = x(2 + 3x)e^{3x}.$$
+
+## Worked example 2: Rewriting before differentiating
+
+Differentiate $p(x) = \frac{x^3 + 4x}{x^2}$ ($x \ne 0$).
+
+Instead of using the quotient rule, split the fraction first: $p(x) = x + 4x^{-1}$. Then:
+
+$$p'(x) = 1 - 4x^{-2} = 1 - \frac{4}{x^2}.$$
+
+## A faded example
+
+Differentiate $q(x) = \frac{\ln x}{x}$ ($x > 0$).
+
+By the quotient rule with $f = \ln x$ ($f' = 1/x$) and $g = x$ ($g' = 1$):
+
+$$q'(x) = \frac{(1/x)\cdot x - (\ln x)\cdot 1}{x^2} = \frac{\_\_ - \ln x}{x^2}.$$
+
+## Explain it back
+
+Why is $(x \cdot e^x)'$ not equal to $1 \cdot e^x$? Explain what term is missing.

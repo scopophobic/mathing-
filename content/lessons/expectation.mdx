@@ -1,0 +1,61 @@
+---
+id: expectation
+title: Expectation
+summary: Compute and interpret long-run average value.
+path: probability
+order: 23
+prerequisites:
+  - chi-squared-distribution
+estimatedMinutes: 10
+outcomes:
+  - Compute E[X] for discrete PMFs and continuous PDFs.
+  - Apply linearity E[aX + bY + c] = aE[X] + bE[Y] + c even when X and Y are dependent.
+  - Avoid distributing E[·] across nonlinear functions like E[X²] or E[1/X].
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Expected Value of Discrete Random Variables
+    url: https://openstax.org/books/introductory-statistics/pages/4-2-mean-or-expected-value-and-standard-deviation
+    licence: CC BY 4.0
+misconceptionTags:
+  - distributes-expectation-over-nonlinear
+  - assumes-linearity-requires-independence
+published: true
+---
+
+# The centre of mass of a distribution
+
+Expectation $E[X]$ is a probability-weighted average:
+
+$$E[X] = \sum_x x\,p(x) \quad \text{(discrete)}, \qquad E[X] = \int_{-\infty}^{\infty} x\,f(x)\,dx \quad \text{(continuous)}.$$
+
+## Mental model
+
+If you placed weights equal to $p(x)$ along a ruler at positions $x$, $E[X]$ is the balance point. **Linearity** is the superpower of expectation:
+
+$$E[aX + bY + c] = aE[X] + bE[Y] + c,$$
+
+and this holds **even if $X$ and $Y$ are strongly dependent**!
+
+## Worked example 1: Expected value of a continuous density
+
+Let $f(x) = 2x$ on $[0, 1]$ ($0$ elsewhere). Compute $E[X]$ and $E[X^2]$:
+
+$$E[X] = \int_0^1 x(2x)\,dx = \left[\frac{2x^3}{3}\right]_0^1 = \frac{2}{3}, \qquad E[X^2] = \int_0^1 x^2(2x)\,dx = \left[\frac{2x^4}{4}\right]_0^1 = \frac{1}{2}.$$
+
+Notice $E[X^2] = \frac{1}{2} \ne (E[X])^2 = \frac{4}{9}$!
+
+## Worked example 2: Linearity via indicator variables
+
+Three people randomly pick up their own coats. What is the expected number of people who get their own coat?
+
+Let $I_k = 1$ if person $k$ gets their own coat ($0$ otherwise). Each person has $P(I_k = 1) = \frac{1}{3}$, so $E[I_k] = \frac{1}{3}$. Even though the indicators are dependent,
+
+$$E[I_1 + I_2 + I_3] = \frac{1}{3} + \frac{1}{3} + \frac{1}{3} = 1.$$
+
+## A faded example
+
+If $E[X] = 4$ and $E[Y] = -2$, then $E[3X - 2Y + 5] = 3(\_\_) - 2(\_\_) + 5 = \_\_$.
+
+## Explain it back
+
+When does $E[XY] = E[X]E[Y]$ hold, and why does $E[X + Y] = E[X] + E[Y]$ need no such condition?

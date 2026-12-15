@@ -1,0 +1,64 @@
+---
+id: taylor-polynomials
+title: Taylor polynomials
+summary: Approximate smooth functions from local derivative information.
+path: calculus
+order: 17
+prerequisites:
+  - integration-techniques
+estimatedMinutes: 11
+outcomes:
+  - Build the k-th degree Taylor polynomial centred at x = a.
+  - Recall core Maclaurin expansions (eˣ, sin x, cos x, ln(1+x), 1/(1-x)).
+  - Use quadratic Taylor approximation to connect f''(a) to local curvature.
+contentVersion: 1
+sources:
+  - title: MIT OCW 18.01SC Single Variable Calculus, Taylor Series
+    url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/
+    licence: CC BY-NC-SA 4.0
+misconceptionTags:
+  - omits-k-factorial-denominator
+  - expands-around-wrong-centre
+published: true
+---
+
+# Matching derivatives one order at a time
+
+Near $x = a$, a smooth function $f(x)$ can be approximated by a polynomial $T_n(x)$ whose value and first $n$ derivatives at $x = a$ match $f$ exactly:
+
+$$T_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots$$
+
+## Mental model
+
+Each term fixes one layer of local geometry: $f(a)$ locks the height, $f'(a)(x-a)$ locks the tangent slope, and $\frac{f''(a)}{2}(x-a)^2$ bends the tangent into a parabola matching curvature. Notice why dividing by $k!$ is essential: differentiating $(x-a)^k$ $k$ times brings down $k!$, cancelling the denominator!
+
+## Worked example 1: Taylor polynomial around $a = 1$
+
+Find the degree-$2$ Taylor polynomial of $f(x) = \ln x$ centred at $a = 1$.
+
+Evaluate derivatives at $x = 1$:
+- $f(1) = \ln 1 = 0$
+- $f'(x) = \frac{1}{x} \implies f'(1) = 1$
+- $f''(x) = -\frac{1}{x^2} \implies f''(1) = -1$
+
+Therefore:
+
+$$T_2(x) = 0 + 1(x - 1) - \frac{1}{2}(x - 1)^2.$$
+
+At $x = 1.1$, $T_2(1.1) = 0.1 - 0.005 = 0.095$ (compare $\ln(1.1) \approx 0.09531$).
+
+## Worked example 2: Maclaurin ($a = 0$) benchmarks
+
+Memorise these anchors—they generate dozens of limits and approximations quickly:
+
+$$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots, \qquad \cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots, \qquad \frac{1}{1-x} = 1 + x + x^2 + \dots \;(|x| < 1).$$
+
+## A faded example
+
+Build the degree-$2$ Maclaurin ($a = 0$) polynomial for $g(x) = e^{2x}$.
+
+$g(0) = 1$, $g'(0) = 2$, $g''(0) = 4$. Thus $T_2(x) = 1 + 2x + \frac{\_\_}{2!}x^2 = 1 + 2x + \_\_x^2$.
+
+## Explain it back
+
+Why does the coefficient of $(x - a)^3$ carry $\frac{1}{3!} = \frac{1}{6}$ instead of $\frac{1}{3}$?

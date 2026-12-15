@@ -1,0 +1,61 @@
+---
+id: normal-distribution
+title: Normal distribution
+summary: Standardise normal variables and reason about bell-shaped variation.
+path: probability
+order: 19
+prerequisites:
+  - uniform-and-exponential-models
+estimatedMinutes: 11
+outcomes:
+  - Interpret mean μ (centre) and standard deviation σ (spread) in N(μ, σ²).
+  - Standardise X to Z = (X - μ)/σ before reading tail probabilities.
+  - Apply symmetry and linear transformations of normal variables.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, The Normal Distribution
+    url: https://openstax.org/books/introductory-statistics/pages/6-1-the-standard-normal-distribution
+    licence: CC BY 4.0
+misconceptionTags:
+  - forgets-to-standardise
+  - confuses-variance-and-sd
+published: true
+---
+
+# Measuring distance in standard deviations
+
+Every normal curve $\mathcal{N}(\mu, \sigma^2)$ has the exact same bell shape—only shifted by $\mu$ and stretched by $\sigma$. Standardising replaces raw units with **how many standard deviations** a value lies from the mean:
+
+$$Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1).$$
+
+## Mental model
+
+Check the second parameter carefully: $\mathcal{N}(10, 4)$ means $\mu = 10$ and **variance** $\sigma^2 = 4$, so the standard deviation is $\sigma = \sqrt{4} = 2$ (not $4$!). Also remember the empirical anchors: roughly $68\%$ lies within $\pm 1\sigma$, $95\%$ within $\pm 2\sigma$, and $99.7\%$ within $\pm 3\sigma$.
+
+## Worked example 1: Computing a z-score and symmetry
+
+Let $X \sim \mathcal{N}(50, 25)$. Find $P(X > 55)$ given $\Phi(1) \approx 0.8413$.
+
+First identify $\mu = 50$ and $\sigma = \sqrt{25} = 5$. Convert $55$ to $z$:
+
+$$z = \frac{55 - 50}{5} = 1.$$
+
+So $P(X > 55) = P(Z > 1) = 1 - \Phi(1) \approx 1 - 0.8413 = 0.1587$.
+
+## Worked example 2: Linear combinations stay normal
+
+If $X \sim \mathcal{N}(4, 9)$ and $Y \sim \mathcal{N}(2, 16)$ are independent, then $X - Y$ is also normal with:
+
+$$\mu_{X-Y} = 4 - 2 = 2, \qquad \sigma^2_{X-Y} = 9 + 16 = 25 \implies \sigma_{X-Y} = 5.$$
+
+Notice variances **add** even when subtracting independent variables!
+
+## A faded example
+
+Let $X \sim \mathcal{N}(100, 100)$. Using $\Phi(1.5) \approx 0.9332$, find $P(X \le 85)$.
+
+Here $\sigma = \_\_$, so $z = \frac{85 - 100}{\_\_} = -1.5$. By symmetry of the bell curve, $P(Z \le -1.5) = 1 - \Phi(1.5) \approx \_\_$.
+
+## Explain it back
+
+Why do we write $\sigma_{X-Y}^2 = \sigma_X^2 + \sigma_Y^2$ rather than subtracting the variances for independent $X$ and $Y$?

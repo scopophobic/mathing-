@@ -1,0 +1,61 @@
+---
+id: variance-and-standard-deviation
+title: Variance and standard deviation
+summary: Measure spread and use rules for transformed variables.
+path: probability
+order: 24
+prerequisites:
+  - expectation
+estimatedMinutes: 10
+outcomes:
+  - Compute Var(X) using E[(X - μ)²] = E[X²] - (E[X])².
+  - "Transform variance under scaling and shifting: Var(aX + b) = a² Var(X)."
+  - Include covariance when summing dependent variables.
+contentVersion: 1
+sources:
+  - title: OpenStax Introductory Statistics, Standard Deviation of Discrete Random Variables
+    url: https://openstax.org/books/introductory-statistics/pages/4-2-mean-or-expected-value-and-standard-deviation
+    licence: CC BY 4.0
+misconceptionTags:
+  - forgets-square-on-scaling
+  - adds-shift-to-variance
+published: true
+---
+
+# Average squared distance from the centre
+
+Variance measures how widely a distribution scatters around its mean $\mu = E[X]$:
+
+$$\operatorname{Var}(X) = E[(X - \mu)^2] = E[X^2] - (E[X])^2.$$
+
+Standard deviation $\sigma = \sqrt{\operatorname{Var}(X)}$ brings the spread back to the original units of $X$.
+
+## Mental model
+
+Shifting every outcome by $+b$ moves the whole curve left or right without changing its width, so $\operatorname{Var}(X + b) = \operatorname{Var}(X)$. Stretching outcomes by $a$ scales distances by $|a|$ and **squared** distances by $a^2$:
+
+$$\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X).$$
+
+## Worked example 1: Computational shortcut
+
+Let $P(X=0) = 0.5$, $P(X=2) = 0.5$. Then $E[X] = 1$, and $E[X^2] = 0^2(0.5) + 2^2(0.5) = 2$.
+
+$$\operatorname{Var}(X) = E[X^2] - (E[X])^2 = 2 - 1^2 = 1 \implies \sigma = 1.$$
+
+## Worked example 2: Linear transform and subtraction
+
+If $\operatorname{Var}(X) = 4$, what is $\operatorname{Var}(10 - 3X)$?
+
+The constant $10$ drops out, and $-3$ is squared:
+
+$$\operatorname{Var}(10 - 3X) = (-3)^2 \operatorname{Var}(X) = 9 \times 4 = 36.$$
+
+## A faded example
+
+For independent $X$ and $Y$ with $\operatorname{Var}(X) = 3$ and $\operatorname{Var}(Y) = 5$:
+
+$$\operatorname{Var}(2X - Y + 7) = 2^2(\_\_) + (-1)^2(\_\_) = \_\_ + 5 = \_\_$$.
+
+## Explain it back
+
+Why can $\operatorname{Var}(X)$ never be negative, and what does $\operatorname{Var}(X) = 0$ force $X$ to be?
