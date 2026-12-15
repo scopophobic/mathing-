@@ -9,6 +9,14 @@ describe("answer validation", () => {
     const question = { ...base, type: "numeric", answer: "2/3" } satisfies Question;
     expect(validateAnswer(question, "4/6")).toBe(true);
     expect(validateAnswer(question, "0.5")).toBe(false);
+    const approx = { ...base, type: "numeric", answer: "0.8413", tolerance: 0.002 } satisfies Question;
+    expect(validateAnswer(approx, "0.841")).toBe(true);
+  });
+
+  it("grades multi_select regardless of selection order", () => {
+    const question = { ...base, type: "multi_select", answer: ["A", "C"] } satisfies Question;
+    expect(validateAnswer(question, ["C", "A"])).toBe(true);
+    expect(validateAnswer(question, ["A", "B"])).toBe(false);
   });
 
   it("keeps ordered reasoning ordered", () => {

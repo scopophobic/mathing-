@@ -28,6 +28,7 @@ export const questionSchema = z.object({
   hints: z.array(z.string()),
   misconceptionTag: z.string().optional(),
   choices: z.array(z.string()).optional(),
+  tolerance: z.number().positive().optional(),
 });
 
 export type Question = z.infer<typeof questionSchema>;

@@ -17,11 +17,18 @@ export function validateAnswer(question: Question, submitted: unknown) {
     case "numeric": {
       const actual = parseNumber(submitted);
       const expected = parseNumber(question.answer);
-      return Number.isFinite(actual) && Number.isFinite(expected) && Math.abs(actual - expected) < 1e-9;
+      const tolerance = question.tolerance ?? 1e-6;
+      return Number.isFinite(actual) && Number.isFinite(expected) && Math.abs(actual - expected) <= tolerance;
     }
     case "choice":
       return submitted === question.answer;
     case "multi_select":
+      return (
+        Array.isArray(submitted) &&
+        Array.isArray(question.answer) &&
+        JSON.stringify([...submitted].map(String).toSorted()) ===
+          JSON.stringify([...question.answer].map(String).toSorted())
+      );
     case "ordering":
       return Array.isArray(submitted) && Array.isArray(question.answer) && JSON.stringify(submitted) === JSON.stringify(question.answer);
     case "expression": {

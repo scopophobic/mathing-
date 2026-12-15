@@ -24,11 +24,17 @@ export async function GET(request: Request) {
     return NextResponse.redirect(new URL(`/access-pending?email=${encodeURIComponent(email)}`, url));
   }
 
+  const { data: existingProfile } = await admin
+    .from("profiles")
+    .select("starting_level")
+    .eq("id", data.user.id)
+    .maybeSingle();
+
   await admin.from("profiles").upsert({
     id: data.user.id,
     email,
     display_name: data.user.user_metadata.full_name ?? email.split("@")[0],
     role: isAdmin ? "admin" : "learner",
   });
-  return NextResponse.redirect(new URL("/onboarding", url));
+  return NextResponse.redirect(new URL(existingProfile?.starting_level ? "/today" : "/onboarding", url));
 }
