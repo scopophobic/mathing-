@@ -19,6 +19,9 @@ for (const lesson of curriculum) {
   if (lesson.published && !publishedMdxIds.has(lesson.id)) {
     throw new Error(`Published curriculum lesson missing MDX file: ${lesson.id}`);
   }
+  if (lesson.published && questions.filter((q) => q.lessonId === lesson.id).length < 2) {
+    throw new Error(`Published curriculum lesson needs at least 2 questions: ${lesson.id}`);
+  }
 }
 questions.forEach((question) => questionSchema.parse(question));
 for (const question of questions) if (!curriculum.some((lesson) => lesson.id === question.lessonId)) throw new Error(`Unknown lesson for ${question.id}`);

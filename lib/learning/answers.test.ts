@@ -29,6 +29,8 @@ describe("answer validation", () => {
     const question = { ...base, type: "expression", answer: "x^2+2x+1" } satisfies Question;
     expect(validateAnswer(question, "(x+1)^2")).toBe(true);
     expect(validateAnswer(question, "(x+2)^2")).toBe(false);
+    const expQ = { ...base, type: "expression", answer: "2xe^{3x}+3x^2e^{3x}" } satisfies Question;
+    expect(validateAnswer(expQ, "x(2+3x)e^(3x)")).toBe(true);
   });
 
   it("does not machine-grade reflections", () => {

@@ -3,6 +3,10 @@ import type { Question } from "@/lib/content/schema";
 
 const computeEngine = new ComputeEngine();
 
+function normalizeExponentParens(input: string): string {
+  return input.replace(/\^\(([^()]+)\)/g, "^{$1}");
+}
+
 function parseNumber(value: unknown) {
   if (typeof value === "number") return value;
   if (typeof value !== "string") return Number.NaN;
@@ -36,8 +40,8 @@ export function validateAnswer(question: Question, submitted: unknown) {
       try {
         const difference = computeEngine.box([
           "Subtract",
-          computeEngine.parse(submitted),
-          computeEngine.parse(question.answer),
+          computeEngine.parse(normalizeExponentParens(submitted)),
+          computeEngine.parse(normalizeExponentParens(question.answer)),
         ]).simplify();
         return difference.is(0);
       } catch {
