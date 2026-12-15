@@ -19,8 +19,15 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p>Sign in with an invited Google account. Your work stays attached to your account and is never used for advertising.</p>
         {error ? <p className="error-note">Sign-in could not be completed. Check the setup and try again.</p> : null}
         {configured ? <a className="primary-button full-button" href="/auth/google">Continue with Google</a> : null}
-        {demo ? <Link className="secondary-button full-button" href="/today">Open the local demo</Link> : null}
-        {!configured && !demo ? <p className="setup-note">The owner still needs to connect authentication.</p> : null}
+        {demo ? (
+          <Link
+            className={configured ? "secondary-button full-button" : "primary-button full-button"}
+            href="/today"
+          >
+            {configured ? "Open local browser mode" : "Enter study desk"}
+          </Link>
+        ) : null}
+        {!configured && !demo ? <p className="setup-note">Set Supabase credentials (for cloud sync) or NEXT_PUBLIC_DEMO_MODE=true (for browser-local study) in Vercel environment variables.</p> : null}
       </section>
     </main>
   );

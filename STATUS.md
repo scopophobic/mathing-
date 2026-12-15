@@ -1,17 +1,17 @@
 # Project status — Mathing
 
-Last verified: 2026-12-06 (on `main` at commit `cf8e9b0`)
+Last verified: 2026-12-15 (on `main` after `9949643`)
 
 ## Snapshot
 
-- **Stage:** Pre-beta foundation (`v0.2.0`); core app architecture and rules exist, content library and live deployment are in progress.
-- **Beta gate:** Locked until `110/110` mapped lessons are published and `>= 900` reviewed questions exist (`1/110` lessons and `4/900` questions currently ready).
+- **Stage:** Personal study-ready (`v0.2.0`); core app, 29 lessons, 90 reviewed questions, 10-week study plan, and both Supabase + browser-local persistence are operational. Public multi-user beta remains gated until full 110/900 content threshold.
+- **Beta gate:** Locked for external invites until `110/110` mapped lessons are published and `>= 900` reviewed questions exist (`29/110` lessons and `90/900` questions ready; owner access via `BOOTSTRAP_ADMIN_EMAILS` or `NEXT_PUBLIC_DEMO_MODE=true` works immediately).
 
 ## Build and checks
 
 - `npm run typecheck` — passing (`tsc --noEmit`)
-- `npm test` — passing (3 test files, 11 tests in `lib/learning/engine.test.ts`, `lib/learning/answers.test.ts`, and `lib/content/study-plan.test.ts`)
-- `npm run content:validate` — passing (`110 mapped lessons, 1 published lessons, 4 reviewed questions`)
+- `npm test` — passing (4 test files, 14 tests in `engine.test.ts`, `answers.test.ts`, `study-plan.test.ts`, and `question-bank.test.ts`)
+- `npm run content:validate` — passing (`110 mapped lessons, 29 published lessons, 90 reviewed questions`)
 - `npm run build` — passing (`next build`, 15 routes)
 
 ## Implemented
@@ -25,15 +25,14 @@ Last verified: 2026-12-06 (on `main` at commit `cf8e9b0`)
 
 ## Partial or pending
 
-- **Content authoring (main blocker):** Only `content/lessons/conditional-probability.mdx` (`1/110`) and 4 questions in `lib/content/question-bank.ts` (`4/900`) exist.
-- **Recommendation and session wiring:** `getTodayPlan` (`lib/learning/today.ts`) reads due reviews and unresolved mistakes from Supabase, then appends hardcoded `conditional-probability` / `conditional-die-even` candidates instead of dynamic prerequisite progression; `/today` budget toggles do not persist `study_sessions` yet.
-- **Review and mastery updates:** `submitAttempt` saves attempts, creates `mistakes`, and schedules 1-day `review_items`, but does not yet advance existing review intervals or recompute `lesson_progress` retention states.
-- **Diagnostic persistence:** `components/diagnostic.tsx` runs a 5-item client-side flow without saving placement to `enrollments` or implementing the 3-stage adaptive diagnostic in `docs/MATHEMATICS_SCOPE_RESEARCH.md`.
-- **Minor UI copy drift:** `app/(study)/topics/page.tsx` describes "Eighty-five small lessons" while `curriculum.ts` defines 110.
+- **Content authoring:** `29/110` core lessons published across all 4 tracks and `90/900` reviewed questions authored (`choice`, `numeric`, `expression`, `ordering`, `multi_select`).
+- **Recommendation and session wiring:** `getTodayPlan` prioritizes due reviews, open mistakes, `lesson_progress`, and active week from `studyPlanWeeks`; `/today` includes a countdown timer, topic switcher, mixed practice mode, KaTeX rendering, and Supabase or `localStorage` persistence.
+- **Review and mastery updates:** `submitAttempt` advances `review_items` intervals via `nextReviewInterval`, updates `lesson_progress` via `isRetained`, and `/memory` supports completing reviews, repairing mistakes, and resolving doubts.
+- **Diagnostic persistence:** `components/diagnostic.tsx` grades answers across 5 foundational areas, preserves "not assessed" for skips, and persists placement to Supabase (`saveDiagnostic`) or `localStorage`.
 - **Production cutover:** Supabase project, Google OAuth, and Vercel deployment/verification are pending; legacy prototype artifacts (`dist/`, `.openai/hosting.json`) remain until cutover.
 
 ## Next priorities
 
-1. Author and validate Sprint 1 lessons and questions (`content/lessons/`, `lib/content/question-bank.ts`) toward the `110` lesson / `900+` question beta threshold.
-2. Wire `getTodayPlan`, `study_sessions`, review-interval advancement, `lesson_progress` mastery updates, and persistent diagnostic placement.
-3. Configure Supabase + Google OAuth + Vercel preview/production, pass `docs/RELEASE_CHECKLIST.md`, and remove `dist/` and `.openai/hosting.json`.
+1. Deploy to Vercel (`NEXT_PUBLIC_DEMO_MODE=true` for immediate single-browser office study, or configure Supabase + Google OAuth + `BOOTSTRAP_ADMIN_EMAILS` for cross-device sync).
+2. Continue authoring remaining `81` lessons and `810` questions toward the `110` / `900` public beta threshold.
+3. Pass `docs/RELEASE_CHECKLIST.md` in production and remove `dist/` and `.openai/hosting.json`.

@@ -10,11 +10,11 @@ The application is independent of any AI product. It does not require a language
 
 Pre-beta foundation (`v0.2.0`). See [`STATUS.md`](./STATUS.md) for the full breakdown.
 
-- **Checks:** `typecheck`, `test` (3 files, 11 tests), `content:validate`, and `build` all pass.
-- **Platform:** Next.js App Router, TypeScript, KaTeX MDX, Supabase Google Auth + RLS schema, and deterministic learning/grading logic are built.
+- **Checks:** `typecheck`, `test` (4 files, 14 tests), `content:validate`, and `build` all pass.
+- **Platform:** Next.js App Router, TypeScript, KaTeX MDX, Supabase Google Auth + RLS schema, browser-local personal mode (`NEXT_PUBLIC_DEMO_MODE=true`), and deterministic learning/grading logic are ready.
 - **Curriculum:** `110` micro-lessons mapped across 4 tracks (`20` Foundations, `40` Probability & statistics, `30` Linear algebra, `20` Calculus & optimisation).
-- **Content progress:** `1/110` lessons published (`conditional-probability`) and `4/900` reviewed questions authored; beta invites remain locked until `110/110` lessons and `900+` questions pass validation.
-- **Engine gaps:** `getTodayPlan` still falls back to hardcoded starter items, diagnostic answers are client-only, and review-interval advancement / automatic retention updates are not wired yet.
+- **Content progress:** `29/110` core lessons published across all 4 tracks with `90/900` reviewed questions authored (covering `choice`, `numeric`, `expression`, `ordering`, and `multi_select`); public beta invites stay locked until `110/110` lessons and `900+` questions pass validation, while the owner can sign in anytime via `BOOTSTRAP_ADMIN_EMAILS`.
+- **Study readiness:** `/today` (timer, topic switcher, mixed mode, KaTeX practice), `/plan` (10-week Feb 2027 schedule), `/topics` (filtered map), `/diagnostic`, and `/memory` (due reviews, mistakes, doubts) all persist in Supabase or browser storage.
 - **Deployment:** Live Supabase, Google OAuth, and Vercel cutover are pending; legacy prototype files (`dist/`, `.openai/hosting.json`) stay until cutover passes.
 
 ## What is implemented
@@ -32,7 +32,7 @@ Pre-beta foundation (`v0.2.0`). See [`STATUS.md`](./STATUS.md) for the full brea
 - Topic map, 10-week Feb 2027 study plan (`/plan`), guided practice desk, review queue, mistakes, and doubts
 - An enforced beta quality threshold
 
-The curriculum map contains 110 micro-lessons. One complete lesson and four reviewed questions are currently published. Beta invitations remain locked until every mapped lesson and at least 900 reviewed questions pass validation.
+The curriculum map contains 110 micro-lessons. Twenty-nine core lessons across all four tracks and 90 reviewed questions are currently published and ready for personal study. Public beta invitations remain locked until every mapped lesson and at least 900 reviewed questions pass validation.
 
 ## Run locally
 
@@ -42,7 +42,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Set `NEXT_PUBLIC_DEMO_MODE=true` only for local interface work. Do not set it in Vercel.
+Set `NEXT_PUBLIC_DEMO_MODE=true` for local UI work or quick single-browser Vercel preview (progress saves in browser `localStorage`). For cross-device sync between office and home, configure Supabase + Google OAuth below and set `NEXT_PUBLIC_DEMO_MODE=false`.
 
 ```sh
 npm run typecheck
